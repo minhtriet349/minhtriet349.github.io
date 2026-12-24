@@ -22,6 +22,8 @@ min-height:100dvh;
 padding:12px;
 overflow-x:hidden;
 }
+
+/* Hiệu ứng tuyết rơi nền */
 .snowflake{
 position:fixed;
 top:-20px;
@@ -123,6 +125,7 @@ user-select:none;
 -webkit-user-select:none;
 }
 
+/* Nút bấm trái phải cho điện thoại */
 .mobile-controls{
 display:flex;
 justify-content:space-between;
@@ -211,7 +214,7 @@ position:relative;
 </div>
 
 <div id="confirmBox" class="hidden">
-<h2>Giao quà xong rồi, cho anh hunn một cái nha 🤗</h2>
+<h2>Giao quà xong rồi, cho anh ôm một cái nha 🤗</h2>
 <button class="yes" onclick="acceptLove()">Em chịu ạaaaaa 🎄</button>
 <button class="no" id="noBtn">Không 😝</button>
 </div>
@@ -219,6 +222,7 @@ position:relative;
 </div>
 
 <script>
+/* Tuyết rơi nền */
 setInterval(()=>{
 let snow=document.createElement("div");
 snow.className="snowflake";
@@ -231,11 +235,13 @@ document.body.appendChild(snow);
 setTimeout(()=>snow.remove(),7000);
 },300);
 
+/* Loading */
 setTimeout(()=>{
 loading.classList.add("hidden");
 intro.classList.remove("hidden");
 },1800);
 
+/* Không chơi */
 function noPlay(){
 let overlay=document.createElement("div");
 overlay.style.position="fixed";
@@ -260,6 +266,8 @@ setTimeout(()=>sad.style.transform="translateY(120vh)",20);
 }
 setTimeout(()=>overlay.remove(),1000);
 }
+
+/* Game: Xe Tuần Lộc Giao Quà (Canvas) */
 const canvas=document.getElementById("gameCanvas");
 const ctx=canvas.getContext("2d");
 const leftBtn=document.getElementById("leftBtn");
@@ -306,6 +314,7 @@ updatePointerX(e.clientX);
 window.addEventListener("pointerup",()=>{pointerActive=false;});
 window.addEventListener("pointercancel",()=>{pointerActive=false;});
 
+/* Gắn sự kiện giữ nút Trái / Phải cho điện thoại */
 function bindHold(btn,dir){
 btn.addEventListener("pointerdown",(e)=>{
 e.preventDefault();
@@ -542,6 +551,8 @@ result.innerHTML=message;
 result.classList.remove("hidden");
 nextBtn.classList.remove("hidden");
 }
+
+/* Mưa quà và kẹo gậy Giáng Sinh */
 function christmasRain(){
 let overlay=document.createElement("div");
 overlay.style.position="fixed";
@@ -572,6 +583,7 @@ setTimeout(()=>c.remove(),4000);
 setTimeout(()=>overlay.remove(),4500);
 }
 
+/* Confirm - né cả chuột lẫn chạm trên điện thoại */
 function showConfirm(){
 game.classList.add("hidden");
 confirmBox.classList.remove("hidden");
@@ -587,6 +599,7 @@ noBtn.addEventListener("mouseover",moveBtn);
 noBtn.addEventListener("touchstart",moveBtn,{passive:false});
 }
 
+/* Ôm sưởi ấm */
 function acceptLove(){
 confirmBox.style.display="none";
 
@@ -622,11 +635,11 @@ count.style.textShadow="0 0 15px #c1121f";
 screen.appendChild(count);
 
 let t=5;
-count.innerText="Đang hunn sưởi ấm... "+t+"s";
+count.innerText="Đang ôm sưởi ấm... "+t+"s";
 
 let interval=setInterval(()=>{
 t--;
-count.innerText="Đang hunn sưởi ấm... "+t+"s";
+count.innerText="Đang ôm sưởi ấm... "+t+"s";
 if(t<=0){
 clearInterval(interval);
 screen.remove();
@@ -634,6 +647,8 @@ finalScreen();
 }
 },1000);
 }
+
+/* Final */
 function finalScreen(){
 let overlay=document.createElement("div");
 overlay.style.position="fixed";
