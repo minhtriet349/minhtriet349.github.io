@@ -2,100 +2,175 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For Bảo Hân của anh 💕</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Giáng Sinh An Lành cho Bảo Hân của anh 🎄</title>
 
 <style>
+*{
+box-sizing:border-box;
+-webkit-tap-highlight-color:transparent;
+}
+
 body{
 margin:0;
 font-family:Arial,sans-serif;
-background:linear-gradient(135deg,#ffd6e0,#ffe5ec);
+background:linear-gradient(135deg,#1a472a,#2d6a4f,#143622);
 display:flex;
 justify-content:center;
 align-items:center;
-min-height:100vh;
-padding:15px;
-box-sizing:border-box;
+min-height:100dvh;
+padding:12px;
+overflow-x:hidden;
+}
+.snowflake{
+position:fixed;
+top:-20px;
+color:white;
+font-size:18px;
+pointer-events:none;
+z-index:1;
+animation:fall linear infinite;
+opacity:0.85;
+}
+
+@keyframes fall{
+to{
+transform:translateY(110vh) rotate(360deg);
+}
 }
 
 #box{
 width:100%;
 max-width:750px;
-background:white;
-border-radius:25px;
-padding:30px;
-box-shadow:0 0 40px rgba(255,105,135,0.4);
+background:#fffdf9;
+border:4px solid #d4af37;
+border-radius:22px;
+padding:22px 16px;
+box-shadow:0 0 35px rgba(212,175,55,0.45), 0 0 18px rgba(193,18,31,0.3);
 text-align:center;
 position:relative;
+z-index:10;
 }
 
-.hidden{display:none;}
+.hidden{display:none !important;}
 
 h2{
-font-size:30px;
-color:#ff4d6d;
-text-shadow:0 0 12px #ff8fab;
+font-size:clamp(22px, 6vw, 30px);
+color:#c1121f;
+text-shadow:0 0 10px rgba(212,175,55,0.5);
+margin:0 0 12px;
+line-height:1.35;
 }
 
 p{
-font-size:22px;
-color:#ff4d6d;
-text-shadow:0 0 8px #ffc2d1;
+font-size:clamp(16px, 4.5vw, 20px);
+color:#2d6a4f;
+font-weight:bold;
+margin:0 0 16px;
+line-height:1.5;
 }
 
 button{
-padding:15px 30px;
-margin:10px;
+padding:14px 26px;
+margin:8px 6px;
 border:none;
 border-radius:40px;
 cursor:pointer;
-font-size:18px;
+font-size:clamp(16px, 4.4vw, 18px);
 font-weight:bold;
-transition:0.2s;
-box-shadow:0 0 15px rgba(255,105,135,0.4);
+transition:0.15s;
+box-shadow:0 0 14px rgba(193,18,31,0.28);
+touch-action:manipulation;
+}
+
+button:active{
+transform:scale(0.95);
 }
 
 button:hover{
-transform:scale(1.05);
-box-shadow:0 0 25px rgba(255,105,135,0.7);
+transform:scale(1.04);
+box-shadow:0 0 22px rgba(212,175,55,0.8);
 }
 
-.yes{background:#ff4d6d;color:white;}
-.no{background:#ffd6e0;color:#ff4d6d;}
+.yes{background:#c1121f;color:white;border:2px solid #d4af37;}
+.no{background:#d8f3dc;color:#1b4332;border:2px solid #2d6a4f;}
 
 .topbar{
 display:flex;
-justify-content:center;
-gap:50px;
-font-size:22px;
+justify-content:space-around;
+align-items:center;
+gap:8px;
+font-size:clamp(16px, 4.4vw, 21px);
 font-weight:bold;
-color:#ff4d6d;
-text-shadow:0 0 8px #ffb3c6;
+color:#c1121f;
+text-shadow:0 0 8px #ffd166;
+margin-bottom:10px;
 }
 
-#gameArea{
-position:relative;
-height:260px;
-margin-top:20px;
-overflow:hidden;
+#gameCanvas{
+width:100%;
+max-width:680px;
+height:auto;
+aspect-ratio: 2 / 1;
+max-height:52dvh;
+border-radius:16px;
+border:3px solid #d4af37;
+background:linear-gradient(180deg,#081c15 0%,#143622 65%,#1f4d36 100%);
+display:block;
+margin:0 auto;
+touch-action:none;
+user-select:none;
+-webkit-user-select:none;
 }
 
-.item{
-position:absolute;
-font-size:34px;
-cursor:pointer;
+.mobile-controls{
+display:flex;
+justify-content:space-between;
+gap:14px;
+margin-top:12px;
+}
+
+.ctrl-btn{
+flex:1;
+padding:14px 0;
+margin:0;
+font-size:24px;
+border-radius:16px;
+background:#d8f3dc;
+color:#1b4332;
+border:2px solid #2d6a4f;
+box-shadow:0 4px 10px rgba(0,0,0,0.12);
+user-select:none;
+-webkit-user-select:none;
+}
+
+.ctrl-btn:active{
+background:#b7e4c7;
+transform:scale(0.96);
+}
+
+.hint{
+margin-top:8px;
+font-size:clamp(13px, 3.5vw, 15px);
+color:#52796f;
+font-weight:bold;
 }
 
 #result{
-margin-top:20px;
-padding:20px;
-background:#fff0f5;
-border-radius:18px;
-font-size:24px;
-color:#ff4d6d;
-line-height:1.8;
-text-shadow:0 0 10px #ffc2d1;
-box-shadow:0 0 25px rgba(255,105,135,0.3);
+margin-top:16px;
+padding:16px;
+background:#fff1f2;
+border:2px solid #c1121f;
+border-radius:16px;
+font-size:clamp(16px, 4.4vw, 21px);
+color:#9e0b16;
+line-height:1.65;
+box-shadow:0 0 18px rgba(193,18,31,0.2);
+}
+
+#confirmBox{
+min-height:180px;
+position:relative;
 }
 </style>
 </head>
@@ -109,43 +184,58 @@ box-shadow:0 0 25px rgba(255,105,135,0.3);
 <div id="box">
 
 <div id="loading">
-<h2>💌 Đang chuẩn bị điều bất ngờ...</h2>
+<h2>🎅 Ông già Noel đang khởi động xe tuần lộc...</h2>
 </div>
 
 <div id="intro" class="hidden">
-<h2>Trò chơi nhỏ cho em nè 💕</h2>
-<p>Bấm 💖 và né 💣 trong 20 giây nha</p>
-<button class="yes" onclick="startGame()">Chơi Luôn 💕</button>
+<h2>Xe Tuần Lộc Giao Quà Đêm Noel 🛷</h2>
+<p>Lái xe hứng 🎁 ⭐ 🔔 và né 🪨 ☃️ trong 20 giây nha!</p>
+<button class="yes" onclick="startGame()">Lên Xe Đi Thôi 🎅</button>
 <button class="no" onclick="noPlay()">Không 😝</button>
 </div>
 
 <div id="game" class="hidden">
 <div class="topbar">
 <div>⏰ <span id="time">20</span>s</div>
-<div>💖 <span id="score">0</span></div>
+<div>🎁 <span id="score">0</span></div>
+<div>❤️ <span id="lives">3</span></div>
 </div>
-<div id="gameArea"></div>
+<canvas id="gameCanvas" width="680" height="340"></canvas>
+<div class="mobile-controls" id="mobileControls">
+<button type="button" class="ctrl-btn" id="leftBtn">◀ Trái</button>
+<button type="button" class="ctrl-btn" id="rightBtn">Phải ▶</button>
+</div>
+<div class="hint">Vuốt trên khung game, bấm nút Trái/Phải hoặc dùng phím ◀ ▶</div>
 <div id="result" class="hidden"></div>
-<button id="nextBtn" class="yes hidden" onclick="showConfirm()">Nhấn vào đây giúp anh 💕</button>
+<button id="nextBtn" class="yes hidden" onclick="showConfirm()">Mở hộp quà cuối cùng nha 🎀</button>
 </div>
 
 <div id="confirmBox" class="hidden">
-<h2>Cho anh hunn một cái nha 🤗</h2>
-<button class="yes" onclick="acceptLove()">Em chịu ạaaaaa 💞</button>
+<h2>Giao quà xong rồi, cho anh hunn một cái nha 🤗</h2>
+<button class="yes" onclick="acceptLove()">Em chịu ạaaaaa 🎄</button>
 <button class="no" id="noBtn">Không 😝</button>
 </div>
 
 </div>
 
 <script>
+setInterval(()=>{
+let snow=document.createElement("div");
+snow.className="snowflake";
+let flakes=["❄","❅","❆","✨"];
+snow.innerHTML=flakes[Math.floor(Math.random()*flakes.length)];
+snow.style.left=Math.random()*100+"vw";
+snow.style.fontSize=(Math.random()*12+12)+"px";
+snow.style.animationDuration=(Math.random()*3+4)+"s";
+document.body.appendChild(snow);
+setTimeout(()=>snow.remove(),7000);
+},300);
 
-/* Loading */
 setTimeout(()=>{
 loading.classList.add("hidden");
 intro.classList.remove("hidden");
-},2000);
+},1800);
 
-/* Không chơi */
 function noPlay(){
 let overlay=document.createElement("div");
 overlay.style.position="fixed";
@@ -153,110 +243,306 @@ overlay.style.top=0;
 overlay.style.left=0;
 overlay.style.width="100%";
 overlay.style.height="100%";
-overlay.style.background="rgba(0,0,0,0.85)";
+overlay.style.background="rgba(20,54,34,0.9)";
 overlay.style.zIndex=999;
 document.body.appendChild(overlay);
 
-for(let i=0;i<30;i++){
-let cry=document.createElement("div");
-cry.innerHTML="😭";
-cry.style.position="absolute";
-cry.style.left=Math.random()*100+"vw";
-cry.style.top="-50px";
-cry.style.fontSize="60px";
-cry.style.transition="transform 1s linear";
-overlay.appendChild(cry);
-setTimeout(()=>cry.style.transform="translateY(120vh)",20);
+for(let i=0;i<24;i++){
+let sad=document.createElement("div");
+sad.innerHTML="☃️";
+sad.style.position="absolute";
+sad.style.left=Math.random()*95+"vw";
+sad.style.top="-50px";
+sad.style.fontSize="48px";
+sad.style.transition="transform 1s linear";
+overlay.appendChild(sad);
+setTimeout(()=>sad.style.transform="translateY(120vh)",20);
 }
 setTimeout(()=>overlay.remove(),1000);
 }
+const canvas=document.getElementById("gameCanvas");
+const ctx=canvas.getContext("2d");
+const leftBtn=document.getElementById("leftBtn");
+const rightBtn=document.getElementById("rightBtn");
+const mobileControls=document.getElementById("mobileControls");
 
-/* Game */
 let score=0;
+let lives=3;
 let timeLeft=20;
-let spawnInterval;
-let timerInterval;
+let gameRunning=false;
+let animId=null;
+let timerInterval=null;
+let spawnTimer=0;
+let keys={left:false,right:false};
+let pointerActive=false;
+
+const sled={
+x:canvas.width/2,
+y:canvas.height-48,
+width:76,
+height:38,
+speed:8
+};
+
+let entities=[];
+let particles=[];
+
+function updatePointerX(clientX){
+const rect=canvas.getBoundingClientRect();
+const scaleX=canvas.width/rect.width;
+const targetX=(clientX-rect.left)*scaleX;
+sled.x=Math.max(sled.width/2+8,Math.min(canvas.width-sled.width/2-8,targetX));
+}
+
+canvas.addEventListener("pointerdown",(e)=>{
+if(!gameRunning)return;
+pointerActive=true;
+updatePointerX(e.clientX);
+});
+window.addEventListener("pointermove",(e)=>{
+if(!gameRunning||!pointerActive)return;
+updatePointerX(e.clientX);
+});
+window.addEventListener("pointerup",()=>{pointerActive=false;});
+window.addEventListener("pointercancel",()=>{pointerActive=false;});
+
+function bindHold(btn,dir){
+btn.addEventListener("pointerdown",(e)=>{
+e.preventDefault();
+keys[dir]=true;
+});
+btn.addEventListener("pointerup",()=>{keys[dir]=false;});
+btn.addEventListener("pointerleave",()=>{keys[dir]=false;});
+btn.addEventListener("pointercancel",()=>{keys[dir]=false;});
+}
+bindHold(leftBtn,"left");
+bindHold(rightBtn,"right");
+
+window.addEventListener("keydown",(e)=>{
+if(e.key==="ArrowLeft"||e.key==="a"||e.key==="A")keys.left=true;
+if(e.key==="ArrowRight"||e.key==="d"||e.key==="D")keys.right=true;
+});
+window.addEventListener("keyup",(e)=>{
+if(e.key==="ArrowLeft"||e.key==="a"||e.key==="A")keys.left=false;
+if(e.key==="ArrowRight"||e.key==="d"||e.key==="D")keys.right=false;
+});
+
+function spawnEntity(){
+const isObstacle=Math.random()<0.28;
+const goodIcons=["🎁","⭐","🔔","🍬"];
+const badIcons=["🪨","☃️"];
+const icon=isObstacle
+?badIcons[Math.floor(Math.random()*badIcons.length)]
+:goodIcons[Math.floor(Math.random()*goodIcons.length)];
+
+const speedBoost=1+(20-timeLeft)*0.04;
+entities.push({
+x:34+Math.random()*(canvas.width-68),
+y:-30,
+radius:22,
+speed:(2.6+Math.random()*1.8)*speedBoost,
+isObstacle,
+icon,
+wobble:Math.random()*Math.PI*2
+});
+}
+
+function addBurst(x,y,color,text){
+particles.push({x,y,color,text,life:32,vy:-1.5});
+}
+
+function drawBackground(){
+for(let i=0;i<16;i++){
+const lx=28+i*42;
+const ly=18+Math.sin(i*0.9)*5;
+const colors=["#ff4d6d","#ffd166","#52b788","#90e0ef"];
+ctx.fillStyle=colors[(i+Math.floor(performance.now()/450))%colors.length];
+ctx.beginPath();
+ctx.arc(lx,ly,5.5,0,Math.PI*2);
+ctx.fill();
+}
+
+ctx.strokeStyle="rgba(255,255,255,0.12)";
+ctx.setLineDash([12,14]);
+ctx.beginPath();
+ctx.moveTo(canvas.width/2,36);
+ctx.lineTo(canvas.width/2,canvas.height);
+ctx.stroke();
+ctx.setLineDash([]);
+}
+
+function drawSled(){
+ctx.strokeStyle="#ffd166";
+ctx.lineWidth=4;
+ctx.beginPath();
+ctx.moveTo(sled.x-42,sled.y+22);
+ctx.lineTo(sled.x+36,sled.y+22);
+ctx.quadraticCurveTo(sled.x+50,sled.y+22,sled.x+48,sled.y+8);
+ctx.stroke();
+
+ctx.fillStyle="#c1121f";
+ctx.beginPath();
+ctx.roundRect(sled.x-36,sled.y-4,72,22,8);
+ctx.fill();
+
+ctx.font="32px Arial";
+ctx.textAlign="center";
+ctx.textBaseline="middle";
+ctx.fillText("🦌",sled.x+24,sled.y-12);
+ctx.fillText("🎅",sled.x-14,sled.y-12);
+}
+
+function updateGame(){
+if(!gameRunning)return;
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+drawBackground();
+
+if(keys.left)sled.x-=sled.speed;
+if(keys.right)sled.x+=sled.speed;
+sled.x=Math.max(sled.width/2+8,Math.min(canvas.width-sled.width/2-8,sled.x));
+
+spawnTimer++;
+if(spawnTimer>=26){
+spawnEntity();
+spawnTimer=0;
+}
+
+for(let i=entities.length-1;i>=0;i--){
+const e=entities[i];
+e.y+=e.speed;
+e.x+=Math.sin(e.y*0.03+e.wobble)*0.7;
+
+ctx.font="34px Arial";
+ctx.textAlign="center";
+ctx.textBaseline="middle";
+ctx.fillText(e.icon,e.x,e.y);
+
+const hitX=Math.abs(e.x-sled.x)<48;
+const hitY=Math.abs(e.y-sled.y)<30;
+
+if(hitX&&hitY){
+if(e.isObstacle){
+lives=Math.max(0,lives-1);
+score=Math.max(0,score-2);
+document.getElementById("lives").innerText=lives;
+document.getElementById("score").innerText=score;
+addBurst(e.x,e.y,"#ff6b6b","-2 💔");
+if(lives<=0){
+finishGame();
+return;
+}
+}else{
+const pts=e.icon==="⭐"?2:1;
+score+=pts;
+document.getElementById("score").innerText=score;
+addBurst(e.x,e.y,"#ffd166","+"+pts+" 🎁");
+}
+entities.splice(i,1);
+continue;
+}
+
+if(e.y>canvas.height+35){
+entities.splice(i,1);
+}
+}
+
+for(let i=particles.length-1;i>=0;i--){
+const p=particles[i];
+p.y+=p.vy;
+p.life--;
+ctx.globalAlpha=Math.max(0,p.life/32);
+ctx.fillStyle=p.color;
+ctx.font="bold 18px Arial";
+ctx.textAlign="center";
+ctx.fillText(p.text,p.x,p.y);
+ctx.globalAlpha=1;
+if(p.life<=0)particles.splice(i,1);
+}
+
+drawSled();
+animId=requestAnimationFrame(updateGame);
+}
 
 function startGame(){
-
 let music=document.getElementById("bgMusic");
 music.volume=0.4;
-music.play();
+music.play().catch(()=>{});
+
+score=0;
+lives=3;
+timeLeft=20;
+spawnTimer=0;
+entities=[];
+particles=[];
+sled.x=canvas.width/2;
+keys.left=false;
+keys.right=false;
+
+document.getElementById("score").innerText=score;
+document.getElementById("lives").innerText=lives;
+document.getElementById("time").innerText=timeLeft;
+result.classList.add("hidden");
+nextBtn.classList.add("hidden");
+mobileControls.classList.remove("hidden");
 
 intro.classList.add("hidden");
 game.classList.remove("hidden");
+gameRunning=true;
 
-spawnInterval=setInterval(spawnItem,500);
+clearInterval(timerInterval);
 timerInterval=setInterval(()=>{
 timeLeft--;
 time.innerText=timeLeft;
 if(timeLeft<=0){
-clearInterval(spawnInterval);
-clearInterval(timerInterval);
-endGame();
+finishGame();
 }
 },1000);
+
+cancelAnimationFrame(animId);
+animId=requestAnimationFrame(updateGame);
 }
 
-function spawnItem(){
-let item=document.createElement("div");
-item.className="item";
-let bomb=Math.random()<0.25;
-item.innerHTML=bomb?"💣":"💖";
-item.style.left=Math.random()*(gameArea.clientWidth-30)+"px";
-item.style.top=Math.random()*(gameArea.clientHeight-30)+"px";
+function finishGame(){
+if(!gameRunning)return;
+gameRunning=false;
+clearInterval(timerInterval);
+cancelAnimationFrame(animId);
+mobileControls.classList.add("hidden");
 
-item.onclick=function(){
-if(!bomb){
-score++;
-document.getElementById("score").innerText=score;
-}
-item.remove();
-};
-
-gameArea.appendChild(item);
-setTimeout(()=>item.remove(),1500);
-}
-
-function endGame(){
 let message="";
-
-if(score<=5){
+if(score<=6){
 message=`
-Chỉ cần em dành thời gian ở đây thôi là anh đã thấy vui rồi 💗  
-Với anh, điều quan trọng không phải kết quả,  
-mà là khoảnh khắc em đang ở đây.
+Chuyến xe tuy hơi chòng chành,<br>
+nhưng chỉ cần có em ngồi cùng anh là đã đủ ấm áp rồi 🎄<br>
+Mùa Noel này có em là đủ.
 `;
 }
-else if(score<=10){
+else if(score<=14){
 message=`
-Mỗi lần em chạm vào một trái tim,  
-anh lại cảm giác như tim mình đang được em chạm nhẹ vậy 💖  
-Em làm mọi thứ trở nên ấm áp hơn rất nhiều.
+Bảo Hân lái xe giao quà khéo ghê nè ✨<br>
+Cảm ơn em đã mang từng hộp quà dịu dàng đến bên anh.
 `;
 }
-else if(score<=15){
+else if(score<=22){
 message=`
-Nhìn em chơi mà anh thấy dễ thương vô cùng luôn đó 🥺💕  
-Em giống như một điều nhỏ bé nhưng lại làm cả thế giới của anh sáng lên.
+Tay lái lụa nhất đêm Giáng Sinh luôn rồi 🥺🎁<br>
+Quà nào rồi cũng hết, chỉ có thương em là còn mãi.
 `;
 }
 else{
 message=`
-Thật ra từ lâu em đã chiếm trọn trái tim anh rồi 💘  
-Chỉ cần em ở bên,  
-mỗi ngày với anh đều là một ngày đặc biệt.
+Chuyến xe trọn vẹn nhất mùa Noel luôn đó 🎅💘<br>
+Chúc công chúa nhỏ của anh một đêm Giáng Sinh thật an lành!
 `;
-candyRain();
+christmasRain();
 }
 
 result.innerHTML=message;
 result.classList.remove("hidden");
 nextBtn.classList.remove("hidden");
 }
-
-/* Mưa kẹo */
-function candyRain(){
+function christmasRain(){
 let overlay=document.createElement("div");
 overlay.style.position="fixed";
 overlay.style.top=0;
@@ -267,12 +553,12 @@ overlay.style.pointerEvents="none";
 overlay.style.zIndex=999;
 document.body.appendChild(overlay);
 
-let candy=["🍬","🍭","🍫","🍡"];
-for(let i=0;i<60;i++){
+let items=["🎁","🍭","🔔","⭐","❄️","🎅"];
+for(let i=0;i<50;i++){
 let c=document.createElement("div");
-c.innerHTML=candy[Math.floor(Math.random()*candy.length)];
+c.innerHTML=items[Math.floor(Math.random()*items.length)];
 c.style.position="absolute";
-c.style.left=Math.random()*100+"vw";
+c.style.left=Math.random()*95+"vw";
 c.style.top="-50px";
 c.style.fontSize="30px";
 c.style.transition="transform 4s linear,opacity 4s linear";
@@ -286,20 +572,21 @@ setTimeout(()=>c.remove(),4000);
 setTimeout(()=>overlay.remove(),4500);
 }
 
-/* Confirm */
 function showConfirm(){
 game.classList.add("hidden");
 confirmBox.classList.remove("hidden");
 
 let noBtn=document.getElementById("noBtn");
-noBtn.addEventListener("mouseover",()=>{
+const moveBtn=(e)=>{
+if(e)e.preventDefault();
 noBtn.style.position="absolute";
-noBtn.style.left=Math.random()*70+"%";
-noBtn.style.top=Math.random()*70+"%";
-});
+noBtn.style.left=(10+Math.random()*60)+"%";
+noBtn.style.top=(45+Math.random()*40)+"%";
+};
+noBtn.addEventListener("mouseover",moveBtn);
+noBtn.addEventListener("touchstart",moveBtn,{passive:false});
 }
 
-/* Ôm */
 function acceptLove(){
 confirmBox.style.display="none";
 
@@ -308,35 +595,38 @@ screen.style.position="fixed";
 screen.style.top=0;
 screen.style.left=0;
 screen.style.width="100%";
-screen.style.height="100%";
-screen.style.background="black";
+screen.style.height="100dvh";
+screen.style.background="#143622";
 screen.style.display="flex";
 screen.style.flexDirection="column";
 screen.style.justifyContent="center";
 screen.style.alignItems="center";
+screen.style.padding="16px";
 screen.style.zIndex=999;
 document.body.appendChild(screen);
 
 let img=document.createElement("img");
 img.src="hug.gif";
-img.style.width="80%";
-img.style.maxWidth="450px";
+img.style.width="88%";
+img.style.maxWidth="420px";
 img.style.borderRadius="20px";
+img.style.border="4px solid #d4af37";
 screen.appendChild(img);
 
 let count=document.createElement("div");
-count.style.color="#ff4d6d";
-count.style.fontSize="24px";
+count.style.color="#ffd166";
+count.style.fontSize="22px";
 count.style.marginTop="15px";
-count.style.textShadow="0 0 15px #ff8fab";
+count.style.fontWeight="bold";
+count.style.textShadow="0 0 15px #c1121f";
 screen.appendChild(count);
 
 let t=5;
-count.innerText="Đang hunn... "+t+"s";
+count.innerText="Đang hunn sưởi ấm... "+t+"s";
 
 let interval=setInterval(()=>{
 t--;
-count.innerText="Đang hunn... "+t+"s";
+count.innerText="Đang hunn sưởi ấm... "+t+"s";
 if(t<=0){
 clearInterval(interval);
 screen.remove();
@@ -344,43 +634,43 @@ finalScreen();
 }
 },1000);
 }
-
-/* Final */
 function finalScreen(){
 let overlay=document.createElement("div");
 overlay.style.position="fixed";
 overlay.style.top=0;
 overlay.style.left=0;
 overlay.style.width="100%";
-overlay.style.height="100%";
-overlay.style.background="black";
+overlay.style.height="100dvh";
+overlay.style.background="radial-gradient(circle, #2d6a4f, #081c15)";
 overlay.style.display="flex";
 overlay.style.justifyContent="center";
 overlay.style.alignItems="center";
 overlay.style.flexDirection="column";
+overlay.style.padding="20px";
+overlay.style.textAlign="center";
 overlay.style.zIndex=999;
-overlay.innerHTML="<div style='color:#ff4d6d;font-size:28px;text-shadow:0 0 20px #ff8fab;'>Cảm ơn em vì đã xuất hiện trong thanh xuân của anh <br> 💖 Anh thương Bảo Hân rất rất nhiều luôn á 🥰</div>";
+overlay.innerHTML="<div style='color:#ffd166;font-size:clamp(20px,5.8vw,28px);line-height:1.65;font-weight:bold;text-shadow:0 0 20px #c1121f;'>Merry Christmas Bảo Hân của anh! 🎄<br>Cảm ơn em đã đến và sưởi ấm mùa đông này của anh<br>🎅 Anh thương em rất rất nhiều luôn á 🎁</div>";
 document.body.appendChild(overlay);
 
 setInterval(()=>{
-for(let i=0;i<6;i++){
-let heart=document.createElement("div");
-heart.innerHTML="💘";
-heart.style.position="absolute";
-heart.style.left=Math.random()*100+"vw";
-heart.style.bottom="-50px";
-heart.style.fontSize="30px";
-heart.style.transition="transform 4s linear,opacity 4s linear";
-overlay.appendChild(heart);
+for(let i=0;i<5;i++){
+let icon=document.createElement("div");
+let icons=["🎄","❄️","🎁","⭐","🦌"];
+icon.innerHTML=icons[Math.floor(Math.random()*icons.length)];
+icon.style.position="absolute";
+icon.style.left=Math.random()*95+"vw";
+icon.style.bottom="-50px";
+icon.style.fontSize="28px";
+icon.style.transition="transform 4s linear,opacity 4s linear";
+overlay.appendChild(icon);
 setTimeout(()=>{
-heart.style.transform="translateY(-120vh)";
-heart.style.opacity="0";
+icon.style.transform="translateY(-120vh)";
+icon.style.opacity="0";
 },50);
-setTimeout(()=>heart.remove(),4000);
+setTimeout(()=>icon.remove(),4000);
 }
-},200);
+},280);
 }
-
 </script>
 </body>
 </html>
